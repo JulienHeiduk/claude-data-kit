@@ -54,10 +54,12 @@ You are helping the user create a git commit following the Conventional Commits 
    git commit -m "$(cat <<'EOF'
    type(scope): description
 
-   Co-Authored-By: Claude Opus 4.6 <noreply@anthropic.com>
+   <attribution trailer, if any>
    EOF
    )"
    ```
+
+   For the attribution trailer, use the commit attribution line from your current instructions (e.g. a `Co-Authored-By:` line naming the model you are running as). Never hardcode a model name; if no attribution is configured, omit the trailer.
 
 6. Run `git status` after the commit to verify success.
 
