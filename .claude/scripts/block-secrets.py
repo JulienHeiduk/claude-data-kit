@@ -97,7 +97,7 @@ def main() -> None:
     # .env files being staged
     try:
         staged_files = subprocess.check_output(
-            ["git", "diff", "--cached", "--name-only"],
+            ["git", "diff", "--cached", "--name-only", "--diff-filter=ACMR"],
             stderr=subprocess.DEVNULL, text=True, errors="replace",
         ).splitlines()
     except Exception:

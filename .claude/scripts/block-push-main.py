@@ -53,6 +53,19 @@ def positional_args_after_push(tokens: list[str], push_idx: int) -> list[str]:
     return args
 
 
+def normalize_target(refspec: str) -> str:
+    """Return the remote branch name a refspec pushes to.
+
+    Handles force pushes (`+main`), `local:remote` pairs (`HEAD:main`), and
+    fully qualified refs (`refs/heads/main`).
+    """
+    target = refspec.lstrip("+")
+    target = target.rsplit(":", 1)[-1]  # local:remote → remote side
+    if target.startswith("refs/heads/"):
+        target = target[len("refs/heads/"):]
+    return target
+
+
 def check_push(tokens: list[str], push_idx: int) -> None:
     """Inspect one `git push` occurrence and emit_deny if it targets main/master."""
     args = positional_args_after_push(tokens, push_idx)
@@ -64,7 +77,7 @@ def check_push(tokens: list[str], push_idx: int) -> None:
     #   git push <remote> <refspec> <refspec>...   → multiple, check all
     if len(args) >= 2:
         for refspec in args[1:]:
-            target = refspec.rsplit(":", 1)[-1]  # local:remote → remote side
+            target = normalize_target(refspec)
             if target in PROTECTED:
                 emit_deny(
                     f"Direct push to '{target}' is blocked.\n"
