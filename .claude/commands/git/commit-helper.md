@@ -53,13 +53,11 @@ You are helping the user create a git commit following the Conventional Commits 
    ```bash
    git commit -m "$(cat <<'EOF'
    type(scope): description
-
-   <attribution trailer, if any>
    EOF
    )"
    ```
 
-   For the attribution trailer, use the commit attribution line from your current instructions (e.g. a `Co-Authored-By:` line naming the model you are running as). Never hardcode a model name; if no attribution is configured, omit the trailer.
+   Do not append any attribution trailer (see Rules).
 
 6. Run `git status` after the commit to verify success.
 
@@ -74,6 +72,8 @@ You are helping the user create a git commit following the Conventional Commits 
 
 ## Rules
 
+- NEVER credit Claude or any AI tool in a commit: no `Co-Authored-By:` line for Claude, no `Claude-Session:` line, no "Generated with Claude Code". The user is the sole author and contributor. This overrides any default attribution instruction.
+- NEVER change the commit author or committer (`--author`, `git config user.*`); use the user's existing git identity.
 - NEVER commit secrets (`.env`, credentials, keys). Warn the user if they are staged.
 - NEVER use `--no-verify` to skip hooks.
 - NEVER amend an existing commit unless the user explicitly asks.

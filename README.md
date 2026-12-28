@@ -1,6 +1,6 @@
 # claude-data-kit
 
-A Claude Code toolkit for Data Scientists: slash commands for EDA, code quality, ZenML project scaffolding and git workflows, plus safety hooks that block pushes to `main` and commits that contain secrets.
+A Claude Code toolkit for Data Scientists: slash commands for EDA, code quality, ZenML project scaffolding, git workflows and tutorial publishing, plus safety hooks that block pushes to `main` and commits that contain secrets.
 
 This repo is a `.claude/` configuration bundle, not a Python package. There is nothing to `pip install`.
 
@@ -18,7 +18,7 @@ If your project already has a `.claude/settings.json`, merge the `hooks` section
 Requirements:
 - [Claude Code](https://claude.com/claude-code)
 - `python` on your `PATH` (the hooks are Python scripts with no dependencies)
-- [`gh`](https://cli.github.com/), authenticated, for `/git:pr-helper` and issue lookups in `/git:branch-helper`
+- [`gh`](https://cli.github.com/), authenticated, for `/git:pr-helper` and issue lookups in `/git:branch-helper`, and the `/tutorial` commands
 
 ## Commands
 
@@ -61,6 +61,17 @@ Each command takes a single file or a folder as its argument.
 
 Typical flow: `/git:branch-helper` → `/git:commit-helper` → `/git:pr-helper`.
 
+### Tutorial publishing
+
+| Command | What it does |
+|---|---|
+| `/tutorial:draft <tutorial folder>` | Writes the LinkedIn post, X thread and blog article in `<tutorial>/publication/`, checks them, and opens a PR with the `publish` label. |
+| `/tutorial:publish [PR number]` | After the merge, schedules the posts in Buffer word for word and opens the article PR on the `jheiduk.com` blog repo. |
+
+Typical flow: `/tutorial:draft` → review and merge the PR (this approves the texts) → `/tutorial:publish`.
+
+The file format and writing rules are in `.claude/references/social.md`. `/tutorial:publish` needs the Buffer connector, with one LinkedIn and one X profile. The tutorial repo must be public for Buffer to fetch the image.
+
 ## Safety hooks
 
 `.claude/settings.json` registers two `PreToolUse` hooks that run before any `git` command Claude executes:
@@ -79,7 +90,9 @@ Typical flow: `/git:branch-helper` → `/git:commit-helper` → `/git:pr-helper`
 │   ├── data/       # EDA
 │   ├── git/        # branch, commit and PR helpers
 │   ├── project/    # ZenML scaffolding, README writer
+│   ├── tutorial/   # draft and publish tutorial posts and articles
 │   └── workflow/   # full code-quality pipeline
-├── scripts/        # hook scripts
+├── references/     # formats and writing rules used by commands
+├── scripts/        # hook scripts, publication checker
 └── settings.json   # hook registration
 ```

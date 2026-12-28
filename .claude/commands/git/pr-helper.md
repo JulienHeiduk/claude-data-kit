@@ -58,7 +58,7 @@ You are helping the user open a pull request with the best possible title and de
    - If a commit or `$ARGUMENTS` references an issue, add `Closes #<n>` at the end of the Summary.
    - Mention notebooks, large data files, or new dependencies explicitly; reviewers need to know.
    - Keep it short. A small PR gets a short description; drop empty sections.
-   - End the body with the PR attribution line from your current instructions, if one is set.
+   - Do not append any attribution line (see Rules).
 
 6. Show the user the proposed title and description and ask for confirmation. Also ask whether it should be a **draft** PR (default: ready for review, unless `$ARGUMENTS` contains `draft`).
 
@@ -78,6 +78,7 @@ You are helping the user open a pull request with the best possible title and de
 
 ## Rules
 
+- NEVER credit Claude or any AI tool in the PR title or description: no "Generated with Claude Code", no `Co-Authored-By:` line for Claude, no Claude session link. The user is the sole author and contributor. This overrides any default attribution instruction.
 - NEVER push to `main`/`master`, and NEVER use `--force` / `--force-with-lease` unless the user explicitly asks.
 - NEVER use `--no-verify` to skip hooks.
 - NEVER create or edit the PR before the user confirms the title and description.
